@@ -1,15 +1,24 @@
-# Tomato Leaf Disease Classification
+# LeafGuard AI – Tomato Leaf Disease Detection
 
-A deep learning-based image classification application that identifies tomato leaf diseases using **MobileNetV2** and serves predictions through a **FastAPI REST API**.
+LeafGuard AI is a deep learning-based web application that identifies tomato leaf diseases from uploaded leaf images. It uses **MobileNetV2** with transfer learning and fine-tuning to classify images into 10 categories.
 
-The project uses transfer learning and fine-tuning to classify tomato leaf images into 10 categories, including nine disease classes and healthy leaves.
+The application provides a **React frontend** for image uploads and prediction results, a **FastAPI REST API** for model inference, and **Docker-based containerization** for a reproducible deployment environment.
 
-The trained model is packaged using Docker to provide a reproducible deployment environment.
+## Features
 
+- Tomato leaf disease classification across 10 categories.
+- MobileNetV2-based deep learning model.
+- Transfer learning followed by fine-tuning.
+- Interactive React frontend for image uploads and predictions.
+- FastAPI REST API for model inference.
+- Prediction confidence displayed as a percentage.
+- Input validation and API error handling.
+- Automated API tests using Pytest.
+- Docker and Docker Compose support.
 
 ## Dataset
 
-The dataset contains tomato leaf images belonging to 10 classes:
+The dataset contains 14,529 tomato leaf images belonging to 10 classes:
 
 - Bacterial Spot
 - Early Blight
@@ -48,8 +57,29 @@ The dataset was divided into three subsets using stratified splitting:
 | Macro F1-score | 94.15% |
 | Weighted F1-score | 95.61% |
 
-The model achieved strong overall classification performance, although Early Blight remained a relatively challenging class due to visual similarities with other tomato leaf diseases.
+The model achieved strong overall classification performance. Early Blight remained a relatively challenging class due to visual similarities with other tomato leaf diseases.
 
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Deep Learning | TensorFlow, Keras, MobileNetV2 |
+| Backend | Python, FastAPI |
+| Frontend | React, Vite, Tailwind CSS |
+| API Testing | Pytest, FastAPI TestClient |
+| Containerization | Docker, Docker Compose |
+| Image Processing | Pillow |
+
+## Application Architecture
+
+The application follows a frontend-backend architecture:
+
+1. The user uploads a tomato leaf image through the React frontend.
+2. The frontend sends the image to the FastAPI prediction endpoint.
+3. The backend validates the uploaded image and preprocesses it.
+4. The MobileNetV2 model generates class probabilities.
+5. The predicted disease and confidence score are returned to the frontend.
+6. The frontend displays the prediction result.
 
 ## API Documentation
 
@@ -81,7 +111,7 @@ The application provides REST API endpoints through FastAPI.
 }
 ```
 
-The confidence value represents the model's predicted probability for the selected class, expressed as a percentage.
+The confidence value represents the model's predicted probability for the selected class, expressed as a percentage. It should not be interpreted as a guarantee that the prediction is correct.
 
 ### Error Handling
 
@@ -93,60 +123,65 @@ The confidence value represents the model's predicted probability for the select
 
 ### Interactive API Documentation
 
-Once the application is running, access the Swagger UI at:
+Once the application is running, access Swagger UI at:
 
 `http://localhost:8000/docs`
 
-
 ## Docker Deployment
 
-The application is containerized using Docker to ensure a consistent runtime environment.
+The project uses Docker Compose to run the frontend and backend services together.
 
-### Build Docker Image
+### Start the Application
 
-```bash
-docker build -t tomato-disease-api:v3 .
-```
-
-### Run Container
+From the project root directory:
 
 ```bash
-docker run -d -p 8000:8000 --name tomato-api-v3 tomato-disease-api:v3
+docker compose up --build -d
 ```
 
-### Verify Running Container
+### Verify Running Containers
 
 ```bash
-docker ps
+docker compose ps
 ```
 
-### Access API
+### Access the Application
 
-Open the following URL:
+| Component | URL |
+|---|---|
+| React Frontend | http://localhost:3000 |
+| FastAPI Backend | http://localhost:8000 |
+| Swagger API Documentation | http://localhost:8000/docs |
 
-```text
-http://localhost:8000/docs
-```
-
-### Stop Container
+### View Container Logs
 
 ```bash
-docker stop tomato-api-v3
+docker compose logs -f
+```
+
+View backend logs only:
+
+```bash
+docker compose logs -f backend
+```
+
+### Stop the Application
+
+```bash
+docker compose down
 ```
 
 ## Testing
 
 Automated API tests are implemented using Pytest and FastAPI's TestClient.
 
-### Run Tests
-
-Install development dependencies:
+### Install Development Dependencies
 
 ```bash
 pip install -r requirements-dev.txt
 ```
 
-Execute the test suite:
+### Execute Test Suite
 
 ```bash
 pytest -v
@@ -164,4 +199,15 @@ The test suite covers:
 - Internal prediction errors.
 - Oversized image uploads.
 
-All 7 API tests are passing.
+**Test Results:** All 7 API tests are passing.
+
+## Project Repository
+
+GitHub: https://github.com/Atharv19905/LeafGuard-AI
+
+## Future Improvements
+
+- Expand the dataset with additional leaf conditions and real-world images.
+- Improve classification performance for visually similar disease classes.
+- Evaluate model performance on images captured in different environmental conditions.
+- Deploy the application to a cloud platform for public access.
