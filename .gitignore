@@ -1,0 +1,41 @@
+# Python environments
+.venv/
+tf-gpu/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipython/
+.ipynb_checkpoints/
+
+# Jupyter notebooks
+*.ipynb
+
+# Dataset and generated results
+data/
+results/
+
+# Node dependencies and builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Temporary files
+*.log
+
+models/mobilenetv2_best.keras

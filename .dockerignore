@@ -1,0 +1,16 @@
+.venv/
+tf-gpu/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.ipython/
+.pytest_cache/
+.git/
+data/
+tests/
+*.ipynb
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
